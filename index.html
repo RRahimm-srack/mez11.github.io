@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МЭЗ — Платформы и удлинение рамы для Газелей</title>
+<style>
+  :root {
+    --bg-dark: #0a0f1c;
+    --bg-card: #111827;
+    --bg-alt: #0f172a;
+    --accent: #ea580c;
+    --accent-hover: #c2410c;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #1e293b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, Arial, sans-serif;
+    color: var(--text-main);
+    background: var(--bg-dark);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Шапка */
+  header {
+    background: linear-gradient(135deg, #070b14 0%, #111827 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }
+  .logo span { color: var(--accent); }
+  .header-phone { font-size: 1.1rem; font-weight: 700; text-align: right; }
+  .header-phone small { display: block; font-size: .75rem; font-weight: 400; color: var(--text-muted); }
+
+  .btn {
+    display: inline-block; padding: 12px 26px; border-radius: 8px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 700; border: none; cursor: pointer; font-size: 1rem;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn-outline {
+    background: transparent; border: 2px solid var(--accent); color: var(--accent);
+  }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+
+  /* Герой */
+  .hero { padding: 80px 0; background: var(--bg-dark); }
+  .hero h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 16px; max-width: 850px; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 700px; margin-bottom: 32px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Контакты */
+  .contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px 0 60px; }
+  .contact-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; display: flex; gap: 20px; align-items: center;
+  }
+  .contact-avatar {
+    width: 70px; height: 70px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; font-weight: 800; color: var(--accent);
+    border: 2px solid var(--border);
+  }
+  .contact-info h3 { font-size: 1.15rem; margin-bottom: 2px; }
+  .contact-info .role { color: var(--text-muted); font-size: .9rem; margin-bottom: 10px; }
+  .contact-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .contact-actions a {
+    font-size: .85rem; padding: 6px 12px; border-radius: 6px;
+    background: var(--bg-alt); border: 1px solid var(--border); color: var(--text-muted);
+    transition: all .2s;
+  }
+  .contact-actions a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Секции */
+  section { padding: 70px 0; border-top: 1px solid var(--border); }
+  section:nth-child(even) { background: var(--bg-alt); }
+  .section-title { font-size: 2rem; margin-bottom: 8px; color: #fff; }
+  .section-sub { color: var(--text-muted); margin-bottom: 40px; font-size: 1.05rem; }
+
+  /* Услуги */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .service-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 30px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .service-card h3 { font-size: 1.2rem; margin-bottom: 12px; color: #fff; }
+  .service-card p { color: var(--text-muted); font-size: .95rem; margin-bottom: 20px; flex-grow: 1; }
+  .price { font-size: 1.6rem; font-weight: 800; color: var(--accent); margin-bottom: 20px; }
+  .price small { font-size: .9rem; font-weight: 400; color: var(--text-muted); }
+
+  /* Галерея */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .gallery-item {
+    position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 4/3;
+    background: var(--bg-card); border: 1px solid var(--border);
+  }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item .caption {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,.9)); color: #fff;
+    font-size: .85rem; font-weight: 600;
+  }
+
+  /* Форма */
+  .form-wrap { max-width: 600px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
+  .form-wrap label { display: block; font-weight: 600; margin-bottom: 8px; font-size: .95rem; color: var(--text-main); }
+  .form-wrap input, .form-wrap select, .form-wrap textarea {
+    width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px;
+    font-family: inherit; font-size: 1rem; margin-bottom: 20px;
+    background: var(--bg-alt); color: #fff;
+  }
+  .form-wrap input:focus, .form-wrap select:focus, .form-wrap textarea:focus {
+    outline: 2px solid var(--accent); border-color: transparent;
+  }
+  .form-wrap textarea { min-height: 100px; resize: vertical; }
+  .form-wrap .btn { width: 100%; font-size: 1.1rem; padding: 16px; }
+  .form-note { font-size: .85rem; color: var(--text-muted); margin-top: 16px; text-align: center; }
+
+  /* Подвал */
+  footer { background: #05080f; padding: 50px 0 30px; border-top: 1px solid var(--border); }
+  .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+  .footer-inner h4 { color: #fff; margin-bottom: 12px; font-size: 1.1rem; }
+  .footer-inner p { color: var(--text-muted); font-size: .95rem; margin-bottom: 8px; }
+  .footer-inner a:hover { color: var(--accent); }
+  .copyright { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: .85rem; text-align: center; color: var(--text-muted); }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2rem; }
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .header-phone { text-align: left; }
+    .contact-card { flex-direction: column; text-align: center; }
+    .contact-actions { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header>
+  <div class="container header-inner">
+    <div class="logo">М<span>ЭЗ</span></div>
+    <div class="header-phone">
+      <small>Звоните с 9:00 до 20:00</small>
+      <a href="tel:+79650881880">+7 (965) 088-18-80</a>
+    </div>
+  </div>
+</header>
+
+<!-- ГЕРОЙ -->
+<section class="hero">
+  <div class="container">
+    <h1>Платформы и <span>удлинение рамы</span> для Газелей всех типов</h1>
+    <p>Изготавливаем эвакуаторные платформы под ключ, удлиняем раму, красим кузов и ремонтируем Газели. Собственное производство, гарантия на сварку.</p>
+    <div class="hero-actions">
+      <a href="tel:+79650881880" class="btn">📞 Позвонить менеджеру</a>
+      <a href="#contact" class="btn btn-outline">Оставить заявку</a>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section style="padding-top:0; border-top:none;">
+  <div class="container">
+    <div class="contacts-grid">
+      <!-- Менеджер -->
+      <div class="contact-card">
+        <div class="contact-avatar">Н</div>
+        <div class="contact-info">
+          <h3>Немов И.</h3>
+          <div class="role">Менеджер по работе с клиентами</div>
+          <div class="contact-actions">
+            <a href="tel:+79650881880">📞 +7 965 088-18-80</a>
+            <a href="https://wa.me/79650881880" target="_blank">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <!-- Владелец -->
+      <div class="contact-card">
+        <div class="contact-avatar">Х</div>
+        <div class="contact-info">
+          <h3>Хугоев А.</h3>
+          <div class="role">Владелец цеха</div>
+          <div class="contact-actions">
+            <a href="tel:+79821748435">📞 +7 982 174-84-35</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Услуги и цены</h2>
+    <p class="section-sub">Точная стоимость ремонта — после осмотра. Ниже базовые цены.</p>
+    <div class="services">
+
+      <div class="service-card">
+        <h3>Эвакуаторная платформа под ключ</h3>
+        <p>Изготовление платформы с полным пакетом документов для регистрации в ГИБДД. Все размеры под ваш автомобиль.</p>
+        <div class="price">400 000 ₽ <small>/ компл.</small></div>
+        <a href="#contact" class="btn btn-outline" style="text-align:center">Заказать</a>
+      </div>
+
+      <div class="service-card">
+        <h3>Удлинение рамы Газели (3м → 4.20м)</h3>
+        <p>Увеличение базы и длины рамы до 4.20 метров. Усиление конструкции, профессиональная сварка, антикор.</p>
+        <div class="price">60 000 ₽ <small>/ усл.</small></div>
+        <a href="#contact" class="btn btn-outline" style="text-align:center">Заказать</a>
+      </div>
+
+      <div class="service-card">
+        <h3>Покраска кузова</h3>
+        <p>Полная или частичная покраска Газели. Цена зависит от состояния кузова (наличие ржавчины, вмятин).</p>
+        <div class="price">50 000 – 100 000 ₽ <small>/ усл.</small></div>
+        <a href="#contact" class="btn btn-outline" style="text-align:center">Заказать</a>
+      </div>
+
+      <div class="service-card">
+        <h3>Ремонт Газелей</h3>
+        <p>Любые виды ремонта: от сварки до замены агрегатов. Стоимость рассчитывается индивидуально по вашей заявке.</p>
+        <div class="price">По запросу <small>/ усл.</small></div>
+        <a href="#contact" class="btn btn-outline" style="text-align:center">Заказать</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ГАЛЕРЕЯ -->
+<section id="works">
+  <div class="container">
+    <h2 class="section-title">Примеры работ</h2>
+    <p class="section-sub">Реальные фото с производства. Замените на свои.</p>
+    <div class="gallery" id="gallery">
+      <div class="gallery-item">
+        <img src="images/work1.jpg" alt="Эвакуаторная платформа" loading="lazy">
+        <div class="caption">Платформа под ключ</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/work2.jpg" alt="Удлинение рамы" loading="lazy">
+        <div class="caption">Удлинение рамы 4.20м</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/work3.jpg" alt="Покраска кузова" loading="lazy">
+        <div class="caption">Покраска кузова</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/work4.jpg" alt="Ремонт Газели" loading="lazy">
+        <div class="caption">Ремонт Газели</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ФОРМА -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center">Оставить заявку</h2>
+    <p class="section-sub" style="text-align:center">Менеджер свяжется с вами в течение 15 минут</p>
+    <form class="form-wrap" id="leadForm">
+      <label for="name">Ваше имя</label>
+      <input type="text" id="name" name="name" placeholder="Иван" required>
+
+      <label for="phone">Телефон для связи</label>
+      <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+
+      <label for="service">Какая услуга вас интересует?</label>
+      <select id="service" name="service" required>
+        <option value="" disabled selected>Выберите услугу</option>
+        <option value="Эвакуаторная платформа под ключ">Эвакуаторная платформа под ключ (400 000 ₽)</option>
+        <option value="Удлинение рамы (3м → 4.20м)">Удлинение рамы (3м → 4.20м) (60 000 ₽)</option>
+        <option value="Покраска кузова">Покраска кузова (50 000 – 100 000 ₽)</option>
+        <option value="Ремонт Газели">Ремонт Газели (по запросу)</option>
+      </select>
+
+      <label for="message">Опишите задачу (необязательно)</label>
+      <textarea id="message" name="message" placeholder="Например: нужна платформа на Газель Некст, есть вопросы по документам"></textarea>
+
+      <button type="submit" class="btn">Отправить заявку менеджеру</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Заявка уйдёт в WhatsApp менеджеру (Немову И.).</p>
+    </form>
+  </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <h4>МЭЗ</h4>
+        <p style="max-width:280px">Изготовление платформ, удлинение рамы и ремонт Газелей. Собственное производство.</p>
+      </div>
+      <div>
+        <h4>Менеджер</h4>
+        <p>Немов И.</p>
+        <p><a href="tel:+79650881880">+7 965 088-18-80</a></p>
+        <p><a href="https://wa.me/79650881880" target="_blank">WhatsApp</a></p>
+      </div>
+      <div>
+        <h4>Владелец цеха</h4>
+        <p>Хугоев А.</p>
+        <p><a href="tel:+79821748435">+7 982 174-84-35</a></p>
+      </div>
+    </div>
+    <div class="copyright">© 2026 МЭЗ. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+  // Отправка формы в WhatsApp менеджера (Немов И.)
+  document.getElementById('leadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value.trim();
+
+    let text = `🚨 *Новая заявка с сайта* 🚨%0A%0A`;
+    text += `👤 *Имя:* ${encodeURIComponent(name)}%0A`;
+    text += `📞 *Телефон:* ${encodeURIComponent(phone)}%0A`;
+    text += `🛠 *Услуга:* ${encodeURIComponent(service)}%0A`;
+    if (message) {
+      text += `📝 *Комментарий:* ${encodeURIComponent(message)}%0A`;
+    }
+
+    const managerPhone = '79650881880';
+    window.open(`https://wa.me/${managerPhone}?text=${text}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
